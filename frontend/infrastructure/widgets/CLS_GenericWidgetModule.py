@@ -12,6 +12,7 @@ class CLS_GenericWidgetModule:
         self._container = None                  # Referenz auf die NiceGUI-Karte
         self._title     = None                  # Referenz auf das Titelelement
         self._fields    = {}                    # Speichert Element und Callback je Feldname
+        self._rows      = {}                    # Speichert Reihe des Fields im Anzeigefeld
         
 #######################################################################
 # Erstellt den grafischen Container des Moduls
@@ -30,7 +31,12 @@ class CLS_GenericWidgetModule:
                             self,
                             title:  str,
                             width:  str,
-                            height: str
+                            height: str,
+                            font_size="16px",
+                            color="#000000",
+                            font_weight="normal",
+                            font_family="Arial",
+                            text_align="left"
                             ) -> None:
 
         self.mCreateContainer()                 # Stellt sicher, dass die Karte vor der Gestaltung existiert
@@ -44,6 +50,16 @@ class CLS_GenericWidgetModule:
         else:
             self._title.set_text(title)         # Ändert nur den Text des vorhandenen Labels
 
+                                                 # Formatierung des Titels festlegen
+        self._title.style(
+            f"font-size: {font_size};"
+            f"color: {color};"
+            f"font-weight: {font_weight};"
+            f"font-family: {font_family};"
+            f"text-align: {text_align};"
+            f"width: 100%;"
+        )
+
 #######################################################################
 # Erstellt ein Anzeigefeld oder aktualisiert seinen Wert
     def mAddField(
@@ -51,7 +67,19 @@ class CLS_GenericWidgetModule:
                     field_name:       str,
                     element_type,
                     update_callback,
-                    value:            Any = None
+                    value:            Any = None,
+                    font_size: str = "16px",
+                    color: str = "#000000",
+                    font_weight: str = "normal",
+                    font_family: str = "Arial",
+                    text_align: str = "left",
+                    width: str = "auto",
+                    height: str = "auto",
+                    row_name: str | None = None,
+                    row_justify: str = "flex-start",
+                    row_align: str = "center",
+                    row_gap: str = "16px",
+                    row_wrap: str = "wrap"
                     ) -> None:
         
         self.mCreateContainer()
@@ -60,15 +88,46 @@ class CLS_GenericWidgetModule:
             field    = self._fields[field_name]
             element  = field["element"]
             callback = field["update"]
-            callback(element, value)            # Verwendet den beim Anlegen gespeicherten Callback
+            callback(element, value)
+            
         else:
-            with self._container:               # Erstellt das neue Feld innerhalb der Karte
-                element = element_type(value)
+                # Übergeordneten Container bestimmen
+            if row_name is None:
+                parent = self._container
+                
+            else:
+                # Zeile bei Bedarf erstellen
+                if row_name not in self._rows:
+                    with self._container:
+                        self._rows[row_name] = ui.row().style(
+                            "width: 100%;"
+                            f"gap: {row_gap};"
+                            f"align-items: {row_align};"
+                            f"justify-content: {row_justify};"
+                            f"flex-wrap: {row_wrap};"
+                        )
 
-            self._fields[field_name] = {
-                "element": element,
-                "update": update_callback
-            }
+                parent = self._rows[row_name]
+                
+        # Anzeigefeld im gewählten Container erstellen
+        with parent:
+            element = element_type(value)
+
+        self._fields[field_name] = {
+            "element": element,
+            "update": update_callback
+        }
+
+        # Formatierung des Anzeigefeldes
+        element.style(
+            f"font-size: {font_size};"
+            f"color: {color};"
+            f"font-weight: {font_weight};"
+            f"font-family: {font_family};"
+            f"text-align: {text_align};"
+            f"width: {width};"
+            f"height: {height};"
+        )
 
 #######################################################################
 # Entfernt einzelne oder mehrere Anzeigefelder und behält Container und Titel bei

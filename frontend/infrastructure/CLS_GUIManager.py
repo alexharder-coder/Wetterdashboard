@@ -131,9 +131,9 @@ class CLS_GUIManager(CLS_GenericManager):
 # Erstellt das Stadtsuchmodul und verarbeitet die Benutzereingabe
     def mCitySearchModule(self) -> None:
         with self._headerContainer:
-            self.clsCitySearchModule.mConfigureLayout("Stadtsuchen","100%","auto")
+            self.clsCitySearchModule.mConfigureLayout("","100%","auto")
             def mCreateCityInput(value):
-                cityInput = ui.input(placeholder = "Stadt suchen", 
+                cityInput = ui.input(placeholder = "Stadt oder Ort suchen", 
                                      value       = value).props("outlined rounded dense").classes("w-full")
                 cityInput.on("keydown.enter", lambda: self.mUserEntry(cityInput.value))
                 return cityInput
@@ -148,13 +148,73 @@ class CLS_GUIManager(CLS_GenericManager):
 # Modul Wetterzusammenfassung
     def mHeader(self) -> None:
         with self._headerContainer:
-            self.clsHeaderModule.mConfigureLayout("Header", "100%", "auto" ) 
+            self.clsHeaderModule.mConfigureLayout("aktuelles Wetter", "100%", "auto", font_size="24px", color="#FFFFFF", font_weight="bold", font_family="Arial", text_align="center") 
 
-            self.clsHeaderModule.mAddField(field_name      = "city_search", element_type = ui.label,
-                                           update_callback = self.mUpdateText, value     = "NRW: 20°C")
+            self.clsHeaderModule.mAddField(field_name      = "location", element_type = ui.label,
+                                           update_callback = self.mUpdateText, value     = " \U0001F4CD Location",
+                                           font_size       = "20px",
+                                           color           = "#FFFFFF",
+                                           font_weight     = "bold",
+                                           font_family     = "Arial",
+                                           text_align      = "left",
+                                           row_name        = "row1")
+ 
+            self.clsHeaderModule.mAddField(field_name      = "date_time", element_type = ui.label,
+                                           update_callback = self.mUpdateText, value     = "Samstag, 5. Dezember 2025" + " - " + "6:43",
+                                           font_size       = "14px",
+                                           color           = "#E2E8FO",
+                                           font_weight     = "weight",
+                                           font_family     = "Arial",
+                                           text_align      = "left",
+                                           row_name        = "row2")
             
-            self.clsHeaderModule.mAddField(field_name      = "Rosenheim",element_type = ui.label,
-                                           update_callback = self.mUpdateText,value   = "Bayern: 10 km/h")
+            self.clsHeaderModule.mAddField(field_name      = "temperature", element_type = ui.label,
+                                           update_callback = self.mUpdateText, value     = "- 5 °C",
+                                           font_size       = "45px",
+                                           color           = "#FFFFFF",
+                                           font_weight     = "weight",
+                                           font_family     = "Arial",
+                                           text_align      = "left",
+                                           row_name        = "row3",
+                                           row_justify     = "space-around",
+                                           row_align       = "center",
+                                           row_gap         = "20px",
+                                           row_wrap        = "wrap")
+
+            self.clsHeaderModule.mAddField(field_name      = "temperature_apparent", element_type = ui.label,
+                                           update_callback = self.mUpdateText, value     = "Gefühlt: " + "- 8 °C",
+                                           font_size       = "18px",
+                                           color           = "#FFFFFF",
+                                           font_weight     = "weight",
+                                           font_family     = "Arial",
+                                           text_align      = "left",
+                                           row_name        = "row4",
+                                           row_justify     = "space-around",
+                                           row_align       = "center",
+                                           row_gap         = "20px",
+                                           row_wrap        = "wrap")
+            
+            self.clsHeaderModule.mAddField(field_name      = "temperature_minmax", element_type = ui.label,
+                                           update_callback = self.mUpdateText, value     = "Höchst: " + "2 °C" + " / " + "Tiefst: " + "-5 °C",
+                                           font_size       = "18px",
+                                           color           = "#E2E8FO",
+                                           font_weight     = "weight",
+                                           font_family     = "Arial",
+                                           text_align      = "right",
+                                           row_name        = "row4")
+
+
+            self.clsHeaderModule.mAddField(field_name      = "sky", element_type = ui.label,
+                                           update_callback = self.mUpdateText, value     = "☁️" + "meist bewölkt",
+                                           font_size       = "25px",
+                                           color           = "#FFFFFF",
+                                           font_weight     = "weight",
+                                           font_family     = "Arial",
+                                           text_align      = "right",
+                                           row_name        = "row3")
+            
+           # self.clsHeaderModule.mAddField(field_name      = "Rosenheim",element_type = ui.label,
+                                           #update_callback = self.mUpdateText,value   = "Bayern: 10 km/h")
             
            # self.clsWeatherSummaryModule.mUpdateData( field_updates  = { "temperature": "Temperatur: 22°C"})
 
